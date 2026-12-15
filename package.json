@@ -1,0 +1,38 @@
+{
+  "name": "barcode-reader",
+  "version": "1.0.0",
+  "description": "قارئ باركود ورموز QR مع مُنشئ رموز QR يعمل محليًا",
+  "author": "Alpha Team",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.alpha.qrreader",
+    "productName": "QR Reader",
+    "copyright": "Copyright © 2026 Alpha Team",
+    "icon": "build/icon.ico",
+    "artifactName": "QR-Reader-Setup-${version}.${ext}",
+    "files": [
+      "main.js",
+      "index.html",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "QR Reader"
+    }
+  },
+  "devDependencies": {
+    "electron": "^44.9.0",
+    "electron-builder": "^26.15.3"
+  }
+}
